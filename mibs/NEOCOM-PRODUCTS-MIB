@@ -1,0 +1,81 @@
+NEOCOM-PRODUCTS-MIB DEFINITIONS ::= BEGIN
+
+IMPORTS
+	MODULE-IDENTITY
+		FROM SNMPv2-SMI
+	AGENT-CAPABILITIES
+		FROM SNMPv2-CONF
+	nsModules, nsProducts
+		FROM NEOCOM-SMI
+	entityPhysicalGroup, entityPhysical3Group, entityPhysical2Group, 
+	entityNotificationsGroup, entityGeneralGroup
+		FROM ENTITY-MIB
+	ceAlarmHistGroup, ceAlarmGroup, ceAlarmDescriptionGroup
+		FROM CISCO-ENTITY-ALARM-MIB;
+
+nsProductsMIB MODULE-IDENTITY
+	LAST-UPDATED "201207311535Z"
+	ORGANIZATION 
+		"Neocom Software Ltd."
+	CONTACT-INFO 
+		"Neocom Software Customer Service 
+		
+		Postal: Vasilievskiy Ostrov 8th line 29 
+		St. Petersburg, 199004 
+		Russia 
+		 
+		Tel: +7 (812) 457-08-93 
+		E-mail: support@trbonet.com 
+		Web: www.trbonet.com"
+	DESCRIPTION 
+		"This module defines the object identifiers that are assigned to
+		various applications or hardware platforms, and hence are
+		returned as values for sysObjectID"
+
+	REVISION "201208031921Z"
+	DESCRIPTION 
+		"Initial version of this module"
+::= { nsModules 1 }
+
+
+-- TRBONet.Watch Application
+
+tRBONetWatch         OBJECT IDENTIFIER ::= { nsProducts 1 }
+
+-- version 1.9.0
+
+version190           OBJECT IDENTIFIER ::= { tRBONetWatch 1 }
+
+-- TRBONet.Enterprise
+
+tRBONetEnterprise    OBJECT IDENTIFIER ::= { nsProducts 2 }
+
+agentEntityCapabilities  AGENT-CAPABILITIES
+	PRODUCT-RELEASE 
+		""
+	STATUS     current
+	DESCRIPTION 
+		""
+	SUPPORTS ENTITY-MIB
+		INCLUDES { entityGeneralGroup,
+			entityNotificationsGroup,
+			entityPhysical2Group,
+			entityPhysical3Group,
+			entityPhysicalGroup }
+	::= { version190 1 }
+
+agentCiscoEntityAlarmCapabilities  AGENT-CAPABILITIES
+	PRODUCT-RELEASE 
+		""
+	STATUS     current
+	DESCRIPTION 
+		""
+	SUPPORTS CISCO-ENTITY-ALARM-MIB
+		INCLUDES { ceAlarmDescriptionGroup,
+			ceAlarmGroup,
+			ceAlarmHistGroup }
+	::= { version190 2 }
+END
+
+
+

@@ -1,0 +1,47 @@
+NEOCOM-SMI DEFINITIONS ::= BEGIN
+
+IMPORTS
+	MODULE-IDENTITY, enterprises
+		FROM SNMPv2-SMI;
+
+neocomSoftware MODULE-IDENTITY
+	LAST-UPDATED "201207311514Z"
+	ORGANIZATION 
+		"Neocom Software Ltd."
+	CONTACT-INFO 
+		"Neocom Software Customer Service
+		
+		Postal: Vasilievskiy Ostrov 8th line 29
+		St. Petersburg, 199004
+		Russia
+		
+		Tel: +7 (812) 457-08-93
+		E-mail: support@trbonet.com
+		Web: www.trbonet.com"
+	DESCRIPTION 
+		"The Structure of Management Information for the Neocom Software enterprise."
+
+	REVISION "201207311517Z"
+	DESCRIPTION 
+		"Initial version of this MIB module"
+::= { enterprises 40730 }
+
+
+-- nsProducts is the root OBJECT IDENTIFIER from 
+-- which sysObjectID values are assigned.  Actual 
+-- values are defined in NEOCOM-PRODUCTS-MIB.
+
+nsProducts           OBJECT IDENTIFIER ::= { neocomSoftware 1 }
+
+-- nsMgmt is the main subtree for new mib development.
+
+nsMgmt               OBJECT IDENTIFIER ::= { neocomSoftware 2 }
+
+-- nsModules provides a root object identifier 
+-- from which MODULE-IDENTITY values may be assigned
+
+nsModules            OBJECT IDENTIFIER ::= { neocomSoftware 3 }
+END
+
+
+
