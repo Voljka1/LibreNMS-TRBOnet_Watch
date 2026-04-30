@@ -1,0 +1,67 @@
+modules:
+    os:
+        # Device header fields
+        hardware: 'SNMPv2-MIB::sysDescr.0'
+        sysName: 'SNMPv2-MIB::sysName.0'
+    sensors:
+        additional_oids:
+            data:
+                -   
+                    oid: ENTITY-MIB::entPhysicalDescr
+                -   
+                    oid: ENTITY-MIB::entPhysicalAlias
+                    snmp_flags:
+                    - '-OteQUSb'
+                    - '-Pu'
+                    snmp_no_Ih_flag: true
+
+        count:
+            data:
+                - 
+                    oid: CISCO-ENTITY-ALARM-MIB::ceAlarmCriticalCount
+                    value: CISCO-ENTITY-ALARM-MIB::ceAlarmCriticalCount
+                    num_oid: '.1.3.6.1.4.1.9.9.138.1.2.1.{{ $index }}'
+                    index: alarm-critical-count
+                    descr: 'Active Critical Alarms'
+                    group:  'Total Alarm Qty'
+                    warn_limit: 1
+                    high_limit: 1
+                - 
+                    oid: CISCO-ENTITY-ALARM-MIB::ceAlarmMajorCount
+                    value: CISCO-ENTITY-ALARM-MIB::ceAlarmMajorCount
+                    num_oid: '.1.3.6.1.4.1.9.9.138.1.2.2.{{ $index }}'
+                    index: alarm-major-count
+                    descr: 'Active Major Alarms'
+                    group:  'Total Alarm Qty'
+                    warn_limit: 1
+                    high_limit: 1
+                - 
+                    oid: CISCO-ENTITY-ALARM-MIB::ceAlarmMinorCount
+                    value: CISCO-ENTITY-ALARM-MIB::ceAlarmMinorCount
+                    num_oid: '.1.3.6.1.4.1.9.9.138.1.2.3.{{ $index }}'
+                    index: alarm-minor-count
+                    descr: 'Active Minor Alarms'
+                    group:  'Total Alarm Qty'
+                    warn_limit: 1
+                    high_limit: 1
+        state:
+            data:
+                - 
+                    oid: CISCO-ENTITY-ALARM-MIB::ceAlarmTable
+                    value: CISCO-ENTITY-ALARM-MIB::ceAlarmSeverity
+                    num_oid: '.1.3.6.1.4.1.9.9.138.1.2.5.1.2.{{ $index }}'
+                    index: ceAlarmSeverity.{{ $index }}
+                    descr: 'ENTITY-MIB::entPhysicalAlias'
+                    group: 'Repeaters State'
+                    state_name: 'Max. Alarm Severity'
+                    entPhysicalIndex: '{{ $index }}'
+                    states:
+                        - { value: 1, descr: 'critical', generic: 2 }
+                        - { value: 2, descr: 'major',    generic: 2 }
+                        - { value: 3, descr: 'minor',    generic: 1 }
+                        - { value: 4, descr: 'ok/info',  generic: 0 }
+                    skip_values:
+                                - 
+                                    oid: ENTITY-MIB::entPhysicalDescr
+                                    op: '!='
+                                    value: 'Repeater'
